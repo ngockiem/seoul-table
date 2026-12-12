@@ -46,20 +46,23 @@ npm run build:gh
 ├── components/         # Thành phần giao diện và 7 scene scrollytelling
 ├── lib/                # Dữ liệu thực đơn, bản dịch đa ngôn ngữ và tiện ích đường dẫn
 ├── public/
-│   ├── images/         # Hình ảnh tĩnh định dạng WebP/JPG
+│   ├── CNAME           # Tên miền tùy chỉnh seoul-table.nklamweb.com (bắt buộc để dùng root path /)
+│   ├── .nojekyll       # Giữ nguyên thư mục _next/ khi deploy GitHub Pages
+│   ├── images/         # Hình ảnh tĩnh (WebP/JPG), logo NK.svg và bộ favicon (.ico, .png)
 │   └── video/          # Hình động nền cho phân cảnh Câu chuyện
 └── .github/workflows/  # GitHub Actions tự động build & deploy lên GitHub Pages
 ```
 
 ---
 
-## Triển khai GitHub Pages & tên miền Cloudflare
+## Triển khai GitHub Pages & tên miền Cloudflare (`seoul-table.nklamweb.com`)
 
-1. Push mã nguồn lên nhánh `main` (hoặc `master`) trên GitHub.
+1. Push mã nguồn lên nhánh `main` (hoặc `master`) trên GitHub (đảm bảo đã có sẵn file `public/CNAME` chứa `seoul-table.nklamweb.com`).
 2. Trong repository GitHub, vào **Settings → Pages → Source**, chọn **GitHub Actions**.
 3. Khi trỏ tên miền `seoul-table.nklamweb.com` qua **Cloudflare**:
-   - Tạo file `public/CNAME` với nội dung một dòng: `seoul-table.nklamweb.com` (workflow sẽ tự động dùng root path `/` thay vì subpath của repo).
-   - Cấu hình bản ghi DNS CNAME trên Cloudflare trỏ về `<username>.github.io` và nhập `seoul-table.nklamweb.com` vào mục **Custom domain** trong GitHub Pages.
+   - Tạo bản ghi DNS **CNAME** cho subdomain `seoul-table` trỏ về `<username>.github.io` (nên tắt Proxy / để DNS only khi GitHub cấp chứng chỉ SSL lần đầu, sau đó bật Enforce HTTPS).
+   - Nhập `seoul-table.nklamweb.com` vào mục **Custom domain** trong **Settings → Pages**.
+4. **Lưu ý lỗi mất CSS / ảnh khi dùng tên miền riêng:** Khi có `public/CNAME`, workflow `.github/workflows/deploy.yml` sẽ tự động build với đường dẫn gốc (`/`) thay vì subpath `/<tên-repo>/` của GitHub Pages, giúp toàn bộ CSS (`/_next/...`), ảnh (`/images/...`), favicon và video tải chính xác trên `https://seoul-table.nklamweb.com/`. Nếu sau này chuyển sang chạy thử bằng link `https://<username>.github.io/<tên-repo>/`, chỉ cần xóa file `public/CNAME` trước khi push.
 
 ---
 

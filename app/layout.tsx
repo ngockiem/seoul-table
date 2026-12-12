@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Be_Vietnam_Pro, Noto_Sans_KR } from 'next/font/google';
+import { assetPath } from '@/lib/assetPath';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -25,9 +26,21 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://seoul-table.nklamweb.com'),
   title: 'SEOUL TABLE — Korean Dining, Saigon',
   description:
     'Trải nghiệm nghệ thuật ẩm thực Hàn Quốc chuẩn vị giữa lòng Sài Gòn — Authentic Korean Dining in Sala, Ho Chi Minh City.',
+  icons: {
+    icon: [
+      { url: assetPath('/images/favicon.ico'), sizes: 'any' },
+      { url: assetPath('/images/favicon-32x32.png'), sizes: '32x32', type: 'image/png' },
+      { url: assetPath('/images/favicon-192x192.png'), sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [
+      { url: assetPath('/images/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: assetPath('/images/favicon.ico'),
+  },
   openGraph: {
     title: 'SEOUL TABLE — Korean Dining, Saigon',
     description:
