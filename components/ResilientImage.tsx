@@ -10,6 +10,7 @@ interface ResilientImageProps {
   className?: string;
   decorativeFallback?: React.ReactNode;
   smoothLoad?: boolean;
+  priority?: boolean;
   onReady?: () => void;
 }
 
@@ -20,6 +21,7 @@ function ResilientImageInner({
   className = '',
   decorativeFallback,
   smoothLoad = false,
+  priority = false,
   onReady,
 }: ResilientImageProps) {
   const [stage, setStage] = useState<'primary' | 'fallback' | 'empty'>('primary');
@@ -139,7 +141,8 @@ function ResilientImageInner({
       alt={alt}
       referrerPolicy="no-referrer"
       decoding="async"
-      loading="eager"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
       className={`${className} ${smoothClass}`.trim()}
       onLoad={(e) => {
         finishLoad(e.currentTarget);

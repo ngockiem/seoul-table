@@ -1,12 +1,35 @@
 'use client';
 
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import ResilientImage from '@/components/ResilientImage';
-import { SCENE02_POSTER_IMG, TRANSLATIONS, type Lang } from '@/lib/seoulTableData';
+import {
+  SCENE02_POSTER_IMG,
+  SCENE02_VIDEO_SRC,
+  TRANSLATIONS,
+  type Lang,
+} from '@/lib/seoulTableData';
 
 interface SceneStoryProps {
+  isActive: boolean;
   sceneStateClass: string;
   lang: Lang;
 }
+
+const isAnimatedImageSrc = (src: string) =>
+  /\.(webp|gif|apng|avif)(\?.*)?$/i.test(src);
+
+const subscribeReducedMotion = (callback: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+};
+
+const getReducedMotionSnapshot = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const getReducedMotionServerSnapshot = () => false;
 
 const TIMELINE_STEPS = [
   {
@@ -39,8 +62,39 @@ const TIMELINE_STEPS = [
   },
 ] as const;
 
-export default function SceneStory({ sceneStateClass, lang }: SceneStoryProps) {
+export default function SceneStory({ isActive, sceneStateClass, lang }: SceneStoryProps) {
   const t = TRANSLATIONS[lang];
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const animatedImgRef = useRef<HTMLImageElement | null>(null);
+  const [mediaReady, setMediaReady] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+  const isAnimatedWebp = isAnimatedImageSrc(SCENE02_VIDEO_SRC);
+
+  useEffect(() => {
+    if (isAnimatedWebp) return;
+    const video = videoRef.current;
+    if (!video || mediaFailed) return;
+
+    if (isActive && !prefersReducedMotion) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isActive, isAnimatedWebp, mediaFailed, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!isAnimatedWebp || !isActive || prefersReducedMotion || mediaFailed) return;
+    const imgEl = animatedImgRef.current;
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      const raf = requestAnimationFrame(() => setMediaReady(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [isAnimatedWebp, isActive, prefersReducedMotion, mediaFailed]);
 
   return (
     <section
@@ -48,15 +102,52 @@ export default function SceneStory({ sceneStateClass, lang }: SceneStoryProps) {
       className={`scene-panel ${sceneStateClass} bg-surface-ivory text-on-surface-ivory overflow-y-auto md:overflow-hidden`}
       aria-label="The Art of Korean Cuisine"
     >
-      {/* Right-Anchored Feathered Visual & Soft Ivory Bridge */}
+      {/* Right-Anchored Feathered Visual / Looping Background Motion & Soft Ivory Poster Fallback */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-y-0 right-0 w-full md:w-[62%] video-feather-mask">
           <ResilientImage
             src={SCENE02_POSTER_IMG}
             fallbackKey="storyHeritage"
             alt="Chef Park heritage Korean kitchen and Onggi fermentation craft"
+            priority={isActive}
             className="w-full h-full object-cover object-right"
           />
+          {!mediaFailed && !prefersReducedMotion && isAnimatedWebp && isActive && (
+            // Animated WebP loops natively via <img> (HTML <video> cannot decode image/webp)
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              ref={animatedImgRef}
+              src={SCENE02_VIDEO_SRC}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              loading="eager"
+              fetchPriority="high"
+              onLoad={() => setMediaReady(true)}
+              onError={() => setMediaFailed(true)}
+              className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-700 ease-out ${
+                mediaReady ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+          {!mediaFailed && !isAnimatedWebp && (
+            <video
+              ref={videoRef}
+              src={SCENE02_VIDEO_SRC}
+              poster={SCENE02_POSTER_IMG}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload={isActive ? 'auto' : 'none'}
+              onLoadedData={() => setMediaReady(true)}
+              onError={() => setMediaFailed(true)}
+              aria-hidden="true"
+              className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-700 ease-out ${
+                mediaReady ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
         </div>
         <div className="absolute inset-0 bg-surface-ivory/85 md:bg-transparent" />
         <div className="hidden md:block absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-surface-ivory via-surface-ivory/95 to-transparent" />

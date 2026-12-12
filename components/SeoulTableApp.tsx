@@ -197,7 +197,11 @@ export default function SeoulTableApp() {
           onGoToScene={goToScene}
         />
 
-        <SceneStory sceneStateClass={getSceneStateClass(1)} lang={lang} />
+        <SceneStory
+          isActive={currentScene === 1}
+          sceneStateClass={getSceneStateClass(1)}
+          lang={lang}
+        />
 
         <SceneSignatures
           isActive={currentScene === 2}
@@ -222,6 +226,7 @@ export default function SeoulTableApp() {
         />
 
         <SceneLocation
+          isActive={currentScene === 5}
           sceneStateClass={getSceneStateClass(5)}
           lang={lang}
           onGoToScene={goToScene}
@@ -229,6 +234,7 @@ export default function SeoulTableApp() {
         />
 
         <SceneReservation
+          isActive={currentScene === 6}
           sceneStateClass={getSceneStateClass(6)}
           lang={lang}
           onGoToScene={goToScene}

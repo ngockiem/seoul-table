@@ -1,3 +1,4 @@
+import { assetPath } from './assetPath';
 import type { FallbackImageKey } from './fallbackImages';
 
 export type Lang = 'vi' | 'ko' | 'en';
@@ -324,54 +325,50 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
   },
 };
 
-export const SCENE01_BG_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBANj9ISdhM179YkyM4FPIjNXWDLjx0_JMZkhftGAQVUX4L5O8PtCOFzMiZBFeK3GITiJ2LGXwsnzX1NP9-LJ-fk1Jm_vQJX_AUKA4dubvePqh1180-MVgRz8elmbLwBpWX81-K25PwYsRJUlGzFGhcCeEH6xPF1NjKU7JDr4GBq6gT7Vyxk3op7TkVr_wZh4z-P_hXlTYCK5yqBn6IkLRnD_qiRnzlSCj2QRaJHpJG7XWZbPPpcapiE2E';
+export const SCENE01_BG_IMG = assetPath('/images/scene_01_hero_charcoal_bbq_background.webp');
 
-export const SCENE02_POSTER_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDBkENT5dkWIcX0gGoUzbac4M9F4CQjkaoyo45IuwFOU4D4lyh8XMdJ0zRCgY7xJkOROv7mJUQCCdhD6L0WxvE_tCp05W1SadlXIS-QyPNL5KaPymbjwnPtLUNe1WmXdyX-60orgj-WQUUIasnoMFQoH9Ik1bWBNXrzhRM3mEAo4CzQtxwYrSQG0S3Shn0ypV8vsrf4mDHpGrgx6Ux4S1rhRwxsSa0bC1VqAyRQi-wFLeOekiqUq8GBg1m2WFOt';
+export const SCENE02_POSTER_IMG = assetPath('/images/scene_02_story_poster.jpg');
+export const SCENE02_VIDEO_SRC = assetPath('/video/intro-loop-bca15b.webp');
 
 export const SCENE03_BACKGROUNDS: Array<{ src: string; alt: string; fallbackKey: FallbackImageKey }> = [
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrCRHtx623SBYATI6u7_uPjrtb1H4jB2qeNeyTBQi9N77W78HYmoP8gYp7kF6deBJvvvBKlzQDE_9ET_eTmEQTSuKuR0fySf9VS7mKEwDz2VO_TQ_oNMQl8tejJPmXCo88mVUDUE9L9XBX4XzXKZQl_-QAdR3NgZBjgud5wsxszXd3JgFa1xbfM7FiaPPzy3Wh7GPpNmP988-PL8_ManBCRKBqfYcnJj8Z2M7Y06DZ005kQaUKgXBGkGlmcuPMRY7g',
+    src: assetPath('/images/scene_03_charcoal_galbi_craft_background.webp'),
     alt: 'Marbled Hanwoo beef searing on charcoal grill with natural flames and rising smoke',
     fallbackKey: 'heroBbq',
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAJ8QjKElmybRGPXqHlsgARsK5Xxhd2oz-bZXmjqS014OIRHgJiu1fbU71W3erBOcm-vfr_CgYy6VB-WWl01bq4duwJa1QS5iUzzMJYVIxDQqwW73J5G9PNK6ieavkI6HpUPEuPjyK5yTsC4eDkxJF55_kGmvQAZAwmIU7dAzUeIfEyFnG_3lh-x0VB-WLJ7RON-wnFr9pTc4l9zENakYfyPJdDC7YQbKFt0Vbam5eFFVTaEC5NHOeD6D0',
+    src: assetPath('/images/menu_dolsot_bibimbap.webp'),
     alt: 'Traditional Korean stone pot bibimbap with seasonal vegetables and egg yolk',
     fallbackKey: 'bibimbapPot',
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrDG-YKnS2xRlJMD0RQy0g5llqB3FqPDwdMWe9DFNg1qR0J5T_c8-cKmb5yXAWEib2yj8ceBkfW4-umY1n8xlvEM_T0vTvFuwwEeJLhR0CjZ_1cKLYa1ImC-o5T_vkP-xL76JWysSMvl3KEa8EGCwwurgaadb3SY9sQ0YGKHIjJJRELfNIK1QoLdUMXc4AdISFYvMkCa3gDjlbCmEX-i7IsQADgqVqWY2ANA373IHDqZyLsEqi9RFxHlNmo',
+    src: assetPath('/images/menu_ttukbaegi_bulgogi.webp'),
     alt: 'Simmering Korean bulgogi hotpot and broth in artisanal ceramic pot',
     fallbackKey: 'hanwooGalbi',
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrDrJ9JC2sG1wQQsCJr__8P2KOrdhiya7EhyuGLGaJYMLy-VdFsNyDpoMGNRSxwrJiJMzn9U3jXDQ8968s4D1b93qSKgM2UeRrvUcqTdP71gq26hl3mw3eC3M03lnErhjH9ju_kPqGY08LkYItRMW5lPuF23KngreTP9Z4Tls93DNoTmbbajJE-EFImXVN2x-EXvFPL-UlGXe_cWzd5tSsNAzU-bfe67ZNFizefYaGchm99Mt6Avzm9WdLCU9bNt',
+    src: assetPath('/images/menu_artisanal_makgeolli.webp'),
     alt: 'Artisanal Korean makgeolli rice wine and traditional tea service',
     fallbackKey: 'storyHeritage',
   },
 ];
 
-export const SCENE06_FACADE_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCI_a3QFPs1HUoGDRx2UqRjAr4kIxoTyykGSXRQ7oLPiE8lY-c_dX-PD90gjQCLnKt7AzaatbKD2LDkVvLGi6PSpej86B0jCW4i5MJOpIIb-C4vVuEzXxqhHSYIPiKem_8FaEDNhZlVeeBH4Jnqua-I8gw9K4If9qCmuSsBXqOrqx4jLEJJwVUPFX17I05ajmEEajeyqVqzW-8ze-3NHIyyzdxTqccqwAvzLIDGPUu05HvTy_rc7lHI3sDZYsXSPQ';
+export const SCENE06_FACADE_IMG = assetPath('/images/scene_06_saigon_restaurant_facade.webp');
 
-export const SCENE06_MAP_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCCTTdfJ5TzUcv5aH3_heqf8Gm2JTrRs61rB6R9iuSlmmPVgJ2zTxMpUdVv4x7ST47d4LU6B9v1GZ6WYvijtyQKZtMgCMPiEjd5g0eLlG7UsXZNPr-t4XNpG7lbw6msohAJ5zgupC8BsVhlUVj3lP0xOd14fpUZl6q6svGd7mpQQp9fVbiu6-sqwc7uKPc7XCjmmO_Yh9ZMvTLCLjIrsHWxW_lfdRVuzntLmtp9Gwl5GAHNhOtdT03w';
+export const SCENE06_MAP_IMG = assetPath('/images/scene_06_illustrated_district_1_map.webp');
 
 export const SCENE06_ACTION_ICONS = {
-  book: 'https://lh3.googleusercontent.com/aida/ALJJyrAgZfEO_Fyg9lgMUvnTVzsoNn7ak2-eFNy1g-SpZwXKMW1_6scEqpXQq7BxFykGYBk-_hrfyuhsr4xlzkrmgqNhw1RzYwucHJpyavug2u7QfleS5Ad5C5P9-Ui-hFR7jV1buZLUXyFUZ66UAgLevsX8ded5S79hFM0S_6M-PDiNyJxtwxFM3K6g5E9fVZQglEYQXQEhTUHVxG50_Si8pQUvHy8GnIrzmzUYsgFUdzf-ywDx86TI9SSH4CxpGRQM3bJkwATGqy8',
-  contact: 'https://lh3.googleusercontent.com/aida/ALJJyrBty2YPHqDE7L6E6xvzR29Q3wqlgAm0oTODCCpgZEQ2RRAMq9ACmm05SbKCe2YFCYur91OBi1F6mZj2inmcFfw0osPc5xUqR2ERN_9Dm_3eGyFmvIDI6rSMnQyMXLqFz2sOKP7MnYusOAaICfd7ylUHUECRXdX-2QDTkAA3m6Bi3rrd5hSh3OdD8EQ_-4I67Cg8sG-OyIDd6sXhcTHPctPOqfsk-rQlYAg-9S7rSDlRmglzhLIc2wUpV89mJss6eu8G_Isk9K305s4',
-  directions: 'https://lh3.googleusercontent.com/aida/ALJJyrAoc66qezu6U3QBS8vkBQ5tAQfoYhNqPTea0duIApmc54mMBTpx4R4AImNjypm5eobHyRhQbk73GLjWFn68ds4CkfOCcgddyJ0gchrCjUtGi_1F4b7vBS5rgYlaHpzOczpVWPwhVL46hJO_upXovzNzAbpWisCxpNNgnWQxo5FHBliGvRUCbHAwv0mdPr58aVJrLf-9RU1vI9yEypOkOLsy29s8YygR4Ios0-echAQk5_LtFkDmMo9ZWWUNveQCN42LlNfwi_vspvg7vY_q',
+  book: assetPath('/images/scene_06_book_table_button_icon.webp'),
+  contact: assetPath('/images/scene_06_contact_button_icon.webp'),
+  directions: assetPath('/images/scene_06_directions_button_icon.webp'),
 };
 
-export const SCENE07_BG_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBFmO1X_vXFvn_Hsrv32ckKh-h2P3pNJkaEiPhA2WoOGJKFes3LG_8JnDDKjockvtYtishnI9wNwX4tzmMJuSRfsFS7cwMAL2Q1kqzGDyB3Obq-dM6dNZwH4QtCpvIDewvGDfMYYjcd4sI3yi7cy3kMikNf8mQFowelbd3dPRlE4GWltVpsz710i-Bvvha7RpMDjQK-ZZCyv1yfAVwc5NW8guUTfdAYB2lw8dTuVU1ve1g_YESCRUxCisGlkYk';
+export const SCENE07_BG_IMG = assetPath('/images/scene_07_korean_feast_reservation_background.webp');
 
 export const STORY_SLIDES: StorySlide[] = [
   {
     id: 'onggi',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDAjGERQzU799psfJxUX2RzL48OBAqkMU4L3RMhiuWUBmNm10vRhkZLZYMtUSQE5HOxGHv1sv0zW0UQNJ5s8YESFAHDpb78w4y4QGWahYwQ6StNPCehEg534BaX2uLYyWyeaDfa2joTIUSMfcf2h5DA4Lzm884r1h2IYgxy4xzr-n0YRBa4CPeURRcdv2CLSb85LFztUC8vMUfqizdh_xCa9POs8VgueAjKMqQEFoW4oEbv3Xx4lpyRFFRYOvmHeT1S954U',
+    img: assetPath('/images/scene_01_story_slide_01_onggi_artwork.webp'),
     fallbackKey: 'storyHeritage',
     tab: { vi: 'Di Sản', ko: '전통 유산', en: 'Heritage' },
     title: { vi: 'Ủ Chum Onggi & Kimjang', ko: '옹기 숙성과 김장', en: 'Onggi & Kimjang' },
@@ -383,7 +380,7 @@ export const STORY_SLIDES: StorySlide[] = [
   },
   {
     id: 'bbq',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBPML89xXxxEwSqfsyOKfqRiM3f56t6RmXvOmieshTm1Xu2-Al2kgGX39BE9nG-rIUrpU2x57BhncBfohXDztZ6tJlWCQG0zPJsz-_KoUzSnDAGbDzuDJm2BFYfO_udotC3py7T2BruYgWidRtF8bJONE2xtKb7mSqLJQ5zcjT5MZjUoFeVCNPRYceVfhHsd7CSn38ZUFDVmzdy-SPKrthxxRH4jnQUGiD4eZDln8flKreitpzuysupv38a1i8LC6LRFbY',
+    img: assetPath('/images/scene_01_story_slide_02_brazier_artwork.webp'),
     fallbackKey: 'heroBbq',
     tab: { vi: 'Lịch Sử', ko: '브랜드 역사', en: 'History' },
     title: { vi: 'Bí Quyết Bếp Seoul', ko: '서울 가문의 비법', en: 'Seoul Family Craft' },
@@ -395,7 +392,7 @@ export const STORY_SLIDES: StorySlide[] = [
   },
   {
     id: 'hanok',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBJns2SUEoQjcB1wjERxCAbhjKdjhg-coM-krXn-ah8Hjmf8wDpNZyVRRy9sBtMGIvqAwpVngPtC41y4YBeUZSoTalymt444Usw67X1tIy5Itof8Voj82zrXHumXas95-PZd44SGR6Z345rTbE9stcuF2lUvGJbPpJtPtZKSxlg7pJ2GaYxU7lqszQd4xS8AO_wxVnG0rHUXTzvzM00XxTG7W65wdB7M6U6-QxB4XEqztySM4MX3qlul3khlwWpdCLvbkS5',
+    img: assetPath('/images/scene_01_story_slide_03_dining_table_artwork.webp'),
     fallbackKey: 'diningHall',
     tab: { vi: 'Đến TP. HCM', ko: '사이공 만남', en: 'Saigon Table' },
     title: { vi: 'Bàn Tiệc Giữa Sài Gòn', ko: '사이공의 서울 테이블', en: 'Seoul Meets Saigon' },
@@ -418,7 +415,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'HANWOO GALBI',
         kr: '한우 갈비',
         price: '380.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrADy2I0tqRAhR2tGrM25raGS3hV7TjLrel86Pw_yPKv_Kaq8k_DpvOYPEHrOmg5pcmO29PJfBrydhhyB-vS_QzkNhLCWFm5QiFW8lTgMouXBjRamfpbRwULhMjIFwuSwT3CzaoTf7CWesgfvPqteaeRRskWoePuTR_M2cNQ4XjLDnckEvEn5-dJdITCx1nsqm9hYxeOdYpoLaWeHIqB6pwmaXsN7GiWhNTTkOcz7ahSTEsY3ZzPn18y_U3VMj8',
+        img: assetPath('/images/menu_hanwoo_galbi.webp'),
         fallbackKey: 'hanwooGalbi',
         desc: {
           vi: 'Sườn bò Hàn Quốc thượng hạng ướp sốt truyền thống nướng than hoa.',
@@ -431,7 +428,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'SAMGYEOPSAL',
         kr: '삼겹살',
         price: '260.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBesUkMrRQ2GY9OwNBMtRywmDWwr9glVUeZCgO_HIdkpV6E8MF3-SmBkz6MRoJMCRAmYkh30oyNIHWUcSKb8IpWaqbVKT660BN_ALKk89tg8IJz69rVj-WGYJAHbrLuiEI_P3ZMLG8jYKFNSS8VpEwRyqrabU5ZBMHM5BswPRij-aNs42Y33tS2VRaoD2dpVh7cSKFdAD0a0QNJCio970lj2DLa-2jxHCzLght_LOfaGJHTRltc6W_QLTwppMs',
+        img: assetPath('/images/menu_iberico_samgyeopsal.webp'),
         fallbackKey: 'heroBbq',
         desc: {
           vi: 'Ba chỉ heo nướng giòn cạnh kèm tỏi nướng và sốt Ssamjang.',
@@ -444,7 +441,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'CHADOLBAGI',
         kr: '차돌박이',
         price: '320.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB61hTrQunASnzk7F5dyY85fxb0ZMwAC1TMIVhj1cCnXEkeA8hcazGnxRMauWtW1-lDIZ4BHJq65AnEEOq4tR67tQMhodkhwXteqBYkXlWtiavy8HCLia36vNSn8M9qotLCpQbgd9yYjSZ3xkCUbHOuQzEU4QJlWKYzO4XT-PjCEhusGQicnnKGOl1P4RRM501dulcRR87b7cIw0lyDQKptXEdsAcZtq0E6t-84vC-FL6DNqn2HUM7S98D4iNQ',
+        img: assetPath('/images/menu_chadolbagi_brisket.webp'),
         fallbackKey: 'hanwooGalbi',
         desc: {
           vi: 'Gầu bò thái lát mỏng vân mỡ đều, chín nhanh giữ trọn vị ngọt.',
@@ -457,7 +454,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'YANGNYEOM GALBI',
         kr: '양념 갈비',
         price: '360.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3vXnzoHk_621zPaVA6UDKbCZ_c7vBGiUMUNUCkAwNTBy9q1nlbHP02SKFXzr0nXH6l0VS3PePq7RS09Wp2i0SVXBCVg5qk8y79EY1l__7ouELhgk5NB_R6iUhNnfrKjJXWpLJPSPfn7dVL1KB3Aw-A2N024WxzXRRJBg1biQPFai0xjVxK-kZhCpi8wCwKXNOhJ5rM__qIJtymJEJV85P8Snc5I-aRNCwRnwROnIIkaz8AbsaPa7c6wd2',
+        img: assetPath('/images/menu_yangnyeom_galbi.webp'),
         fallbackKey: 'hanwooGalbi',
         desc: {
           vi: 'Sườn bò tẩm nước tương lê Hàn Quốc lên màu hổ phách.',
@@ -470,7 +467,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'DAEWANG GALBI',
         kr: '대왕 갈비',
         price: '420.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB0sFWkDWhBazJ6IlwM0Xeg5U-qPU5Yh0obACrZtu4v69Ju8d3QhOFAeA6HJAS1JYG7q8g3RERaeYAfL5EmlFrwHUk92Irfm6OtQok9yromjqYM7oRzCB1Wh5ojtbdHVwfm8PactifDn1nsa0oOmLBoA18QiBx0t4KUiu3Kir70wVH1-CG7CeuzXmioqJGlf4Vy_W9zcQsAsGr18A0DrCMmVK3DQXqa9ne6YymZtN5wSGSK9_S0Iv9mtA',
+        img: assetPath('/images/menu_daewang_king_galbi.webp'),
         fallbackKey: 'heroBbq',
         desc: {
           vi: 'Sườn bò nguyên tảng cắt thủ công mọng nước chuẩn vị Seoul.',
@@ -490,7 +487,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'KIMCHI JJIGAE',
         kr: '김치찌개',
         price: '160.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4lXArFiZ2TDP44UfEQVWBVvLTv8ZU9wAivgWmnmECwtRG38ybYqx7Qq_G7T9RZGAPaqDvDu3t_QvrCYqu25knMCT2yVrObyErxjq3g3HnE8mNtaTYvwHODk_QBMqfrUzL1yUMt8D7Y7I1XenfzDR2Mhdf4ZO-SdoELyKyiJIJBeJ_XdPnocguW2nIoQ90Uk6403xmXqzaZny-3FiIGL63NamaIaGXYfSQFSGfKa5xvLC0wXI4-tisWHiOwMMi8Q',
+        img: assetPath('/images/menu_aged_kimchi_jjigae.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Canh Kimchi ủ lâu năm nấu cùng ba chỉ heo và đậu hũ non.',
@@ -503,7 +500,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'BULGOGI JEONGOL',
         kr: '불고기 전골',
         price: '450.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDG-YKnS2xRlJMD0RQy0g5llqB3FqPDwdMWe9DFNg1qR0J5T_c8-cKmb5yXAWEib2yj8ceBkfW4-umY1n8xlvEM_T0vTvFuwwEeJLhR0CjZ_1cKLYa1ImC-o5T_vkP-xL76JWysSMvl3KEa8EGCwwurgaadb3SY9sQ0YGKHIjJJRELfNIK1QoLdUMXc4AdISFYvMkCa3gDjlbCmEX-i7IsQADgqVqWY2ANA373IHDqZyLsEqi9RFxHlNmo',
+        img: assetPath('/images/menu_ttukbaegi_bulgogi.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Lẩu bò Bulgogi thanh ngọt cùng nấm kim châm và miến dong.',
@@ -516,7 +513,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'DOENJANG JJIGAE',
         kr: '된장찌개',
         price: '155.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCEUry-6RZufXrEur_Q8I9p8B4LZhS-B_QagkH0Sbxfe6qOKlY3X-OYuRCxOxzfbUbGoAskJdx68A2avVRVglh5dr0W0pxwDavpaFJBlln94VnVKnPU6IJbLjDDAR81xW-1mqEy3Ff2Iza2_PUMVMY_JR3hB9zArI_mRZnPiTIeKXmE4cPqUtgDcN16GNrhyvC3N37LzlykELDGeRJ4Gppg5cI3qWECMOdspN8545lBw4_Jmk3E3YFHf52wfA',
+        img: assetPath('/images/menu_doenjang_jjigae.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Canh tương đậu lên men truyền thống nấu nghêu và bí ngòi.',
@@ -529,7 +526,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'GALBITANG',
         kr: '갈비탕',
         price: '240.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrASwzIWD918GcT7XwJXdYwbY1zlyZ06JeJ7A9klMN2Nqbqp8YkMfD5m6S3kYAFNupzZzMw3dKAx0gmcqgJRoDfUqqH0dD3pqeJC1xqaeM2uWjjeeZ3iJ1bwtO7yaSbFDVfHPss9ZNjC1MFrrUdbhzHUzEncFcRBLseG6eUql--vuCj0O1HAcj_jbvr1Dxeuyuog8_0tHE3LelNRxTIM-UI1xxVEyqP04-B1h_cJ_A_OsuyWQtkN5XnDUwQK6Ug',
+        img: assetPath('/images/menu_royal_galbitang.webp'),
         fallbackKey: 'hanwooGalbi',
         desc: {
           vi: 'Canh sườn bò hầm trong 8 giờ ngọt thanh, thịt mềm tan.',
@@ -542,7 +539,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'BUDAE JJIGAE',
         kr: '부대찌개',
         price: '390.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDX8Sr1aUwQomQrzkBB7raTCMi2qPBh7XvBtUKRU6FlUIW8-gffvB3WuZJtvfYeB__4byvUnUNw-GT5vsztFMOcCig9gmHC4Nti-23v1oZJcU61d2ga0pq7oEaTK3HPq1ZK5fH478BJxFcjyonVGRhNeLnSp6OpRX1dRIsXzjTxU0NsRqVe7IuDF3kPUCETMzXtUrdDfxWqXYO9XGZYcyL19oTgzxy8iQMe7xsE1grQ6M_Znb0lAOWwVQ',
+        img: assetPath('/images/menu_seoul_budae_jjigae.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Lẩu cay Seoul đậm đà dùng kèm bánh gạo, đậu hũ và mì.',
@@ -562,7 +559,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'BIBIMBAP',
         kr: '비빔밥',
         price: '180.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJ8QjKElmybRGPXqHlsgARsK5Xxhd2oz-bZXmjqS014OIRHgJiu1fbU71W3erBOcm-vfr_CgYy6VB-WWl01bq4duwJa1QS5iUzzMJYVIxDQqwW73J5G9PNK6ieavkI6HpUPEuPjyK5yTsC4eDkxJF55_kGmvQAZAwmIU7dAzUeIfEyFnG_3lh-x0VB-WLJ7RON-wnFr9pTc4l9zENakYfyPJdDC7YQbKFt0Vbam5eFFVTaEC5NHOeD6D0',
+        img: assetPath('/images/menu_dolsot_bibimbap.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Cơm trộn thố đá hoà quyện rau củ ngũ sắc và tương Gochujang.',
@@ -575,7 +572,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'MUL NAENGMYEON',
         kr: '물냉면',
         price: '175.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrARPhVuT2c6lR1uddAlmbqAIiyATaAuEMjLXBd3bh4lcJnWyBj_v_rxdqDVViOA33JgCxvA40CiIbFJ1e5bLofk4kQfRIFxiDA8FVpwY50DMMv3SzBDuU2YURRPFhLZcVMvWxNDHRsXPjJSinATH592dChw-Fav0cVKZnHklxpnbraARDiCrxMVKORJS5x4_ZtF5_Lf9qlxl3LLvwF8wQ22dG9Lyc1Oneu7QlAD1M_odfF3ipab8uAEU_I',
+        img: assetPath('/images/menu_pyongyang_naengmyeon.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Mì lạnh kiều mạch trong nước dùng bò thanh mát và lê Hàn.',
@@ -588,7 +585,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'JAPCHAE',
         kr: '잡채',
         price: '165.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBujZGMVSnh8UbsduOYeZa0nfSL1bp5cvmq9luy1r8N74xgbrvPPzIOMmKBplgQVw8zVDGeQ03e4emrs2rew8CcOdFWXOErPM8XACyCEMBxAq0uY4WohYrZYuTbWCAOvDuUjjywiXNZhRgpYuzozWABzjEFXmuHtlsFEg1TyBwEOKdOozsssMjpOhhpj-nXfKV9DjoB0OyV3gaYLtZHJDClKfTMCERAgZuZK-xufxYSfJ0PMixSFWwC0OFBgoc',
+        img: assetPath('/images/menu_royal_japchae.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Miến trộn hoàng gia xào thịt bò, nấm hương và dầu mè thơm.',
@@ -601,7 +598,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'HAEMUL PAJEON',
         kr: '해물파전',
         price: '190.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrC-WK3H7Ytw9qlvo9Zi6QwCKNcVDhiHOGXwHJ4X0kLlbnf3kwjGtADVpqVpJHs8Qy8E4Anz4a1T7Bxpchkkh4VGxl7l5dqi0WhQLKv_39tLUUdyawWndBbk6SG1vj50GmubkoVpPRLAAa7240B6k2Cc9C1modElWINi2UFRTDQLFDk_pR08ki6I0gXq84jQPWeTEEuzE36CfjTCG0osqpe6zExqO9UawkIOfyH0Kub_M3xRrd5mCEU_Yz-2gtLTTg',
+        img: assetPath('/images/menu_haemul_pajeon.webp'),
         fallbackKey: 'hanwooGalbi',
         desc: {
           vi: 'Bánh xèo hải sản hành lá giòn rụm dùng kèm nước tương pha.',
@@ -614,7 +611,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'HAEMUL KALGUKSU',
         kr: '해물 칼국수',
         price: '185.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCJNrUX2PBwKP_uIj1LWACH2ZB4qXKXRfOgFLQNb872ylCnxxFRlUnnd2c6HhBitMAAJhViZGiLscdskWlSEDA-PS7wvcLtHRr3czsVoZQUfrY36mazhpugLT8OABrCRxpaMujdyVerpXO9nG_BwxYlcGDrzC1h5arrzDzNFYjG7wriwXNhJ4NqVonnqg53NAxTRUvaBa1IDh7rKR73g4JqxUPo7EQccPPW8p_kDmhWTbs3bsy8S_0dAxrHtD1o',
+        img: assetPath('/images/menu_handmade_kalguksu.webp'),
         fallbackKey: 'bibimbapPot',
         desc: {
           vi: 'Mì cắt tay truyền thống nấu nước dùng hải sản tươi ngọt.',
@@ -634,7 +631,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'MAKGEOLLI',
         kr: '막걸리',
         price: '190.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrJ9JC2sG1wQQsCJr__8P2KOrdhiya7EhyuGLGaJYMLy-VdFsNyDpoMGNRSxwrJiJMzn9U3jXDQ8968s4D1b93qSKgM2UeRrvUcqTdP71gq26hl3mw3eC3M03lnErhjH9ju_kPqGY08LkYItRMW5lPuF23KngreTP9Z4Tls93DNoTmbbajJE-EFImXVN2x-EXvFPL-UlGXe_cWzd5tSsNAzU-bfe67ZNFizefYaGchm99Mt6Avzm9WdLCU9bNt',
+        img: assetPath('/images/menu_artisanal_makgeolli.webp'),
         fallbackKey: 'storyHeritage',
         desc: {
           vi: 'Rượu gạo truyền thống lên men tự nhiên, vị ngọt thanh béo nhẹ dùng trong bát sứ.',
@@ -647,7 +644,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'SOJU CHEONGPO',
         kr: '청포도 소주',
         price: '160.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDxOAqYIBW9Bf66aMj8-q6LXbAhF_aCTgpQ5SOl5xeqVPVB72HllpIxi53Yvl_7bgrpmWi7jtelKXjw5Rr8L1y8HPi_DIRcdBVKSjp_m1fez0E_5qmA_ehme6dyWtCTvB_ByzQ_AcVDzuU18Gh1IdMHW9TtCdZonSud4jOM6JydkpQ0v4zbn6m5fcLDicwvYZoTOhuHM21IjDjj_iLrvxTnK1EaLAPb4u1-KnqLC1uYBqZj7-4hhdME',
+        img: assetPath('/images/menu_craft_soju.webp'),
         fallbackKey: 'storyHeritage',
         desc: {
           vi: 'Rượu Soju ủ lạnh phục vụ trong bình đá ngọc bích, thanh mát và êm dịu.',
@@ -660,7 +657,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'BOKBUNJA',
         kr: '복분자주',
         price: '280.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAPbBn23FICsriLrFZUqQx41o6yNPMBWCvwJ16dBE-4k-T_7J6s4v-jHZezNZ960gSSzxzAyr7bUmxoiCDnWeFA06YHwBEcS2_z-MoFjNTPiYwJ3EvtUUEacgfYnOH4Ben1SBfd7eVdz_Npp_p57JjxttKhZgp22ayOL11qGXbSnxF-14GOjQGZx-2jo1hDjubqC169B69yf2YH-cCb7Ik6CpAHxfMOcSUFLIzWIBR_3yv2S1irfXQ87xUe5n4',
+        img: assetPath('/images/menu_bokbunja_berry_wine.webp'),
         fallbackKey: 'storyHeritage',
         desc: {
           vi: 'Rượu phúc bồn tử hoàng gia đậm vị trái cây rừng, kết hợp hoàn hảo cùng thịt nướng.',
@@ -673,7 +670,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'YUZU HIGHBALL',
         kr: '유자 하이볼',
         price: '175.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBv1Adpuc5En0g78Gy3CD_PwcixcaWplKP-I9bei2yxNcb32jnEHFUTaR0CGSrc-6UVhEyFAYW34HK9_iWKf2rS-ytFP-Ov71JQYHO8n8X0z6O4OtZBlJ_aSldewrhHHSdLB5wx_hYkoktBzfoG9v4xx6aH933ywhdOuTR3qItxToGQ8YO_v5hG_2pZLJPvFiNPHr2m8MmDLkfnZEP0JUoR9xEelqJeLecRkltJuQRFFOe_P0RydzIDSsJrwFhIaqr53w',
+        img: assetPath('/images/menu_yuja_highball.webp'),
         fallbackKey: 'storyHeritage',
         desc: {
           vi: 'Cocktail thanh yên Hàn Quốc kết hợp whisky ủ sồi và đá viên thủ công.',
@@ -686,7 +683,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         title: 'OMIJACHA',
         kr: '오미자차',
         price: '110.000đ',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAln5SY3bx3dFXGKVdVfqPZ0hcxPNK9edlRi_gtIop1q_KG4jvLdhnUpMx9GxrqXAJ28oRIUyXvsCRcedhiB7a95pn4O20-n4NoMW-6pBld_FZC9nUVT2aZ8qbtFn-EnuMxaCDAfSYP4rdbd5ucnQrCUoxW7FUORGMTO-SGbL0eB5sfBNHV0XQSA5fJJfFhkYFdcaiD3DKu9lUA5UPQU_3w0tfkk0IoaMxrM9wU4c4zGkS953ok2_IyvPhQcxg',
+        img: assetPath('/images/menu_omija_tea.webp'),
         fallbackKey: 'storyHeritage',
         desc: {
           vi: 'Trà ngũ vị tử lạnh cân bằng năm tầng hương vị, trang trí lát lê Hàn và hạt thông.',
@@ -702,9 +699,9 @@ export const S5_ZONES: ZoneItem[] = [
   {
     id: 'courtyard',
     kr: '대나무 정원 · 바',
-    icon: 'https://lh3.googleusercontent.com/aida/ALJJyrCM1220_N_YEh38ZZvWWvKW5gjqicletUafzFBuz01q-RjSxieLryAmWFz9tb3ou5yU8BZr54xa4CHb4WSPcKaKTMEhwTwaimVSGT6iOz4mOaxGS3g8siBcbDCuDgPZdA0s1Ih3USPSbvjynuaYOWIrQEjmJUOWDaaXcxCuumNWxZ4qqYE6x8EodiFtmehaRAIB9H7bh5WM4bfjObTtFGeehfJj6KY0n-vZ_p-3XTj7z7EsebMY1wOWYZhNIGj5dT9-gt85Edf76-CcZvw',
-    orb: 'https://lh3.googleusercontent.com/aida/ALJJyrCFfAHtqSrU_WGHOB0Ab6nFmBb-8n3Ai8B9HAP5WP6uDakmbSnle_Wg9eM072Il0Sy2w_xyc7CPgVu8P8xvgRa4t86-maQRrLc3AgCBIU4DrEbZjFfhGLnLxZtGSN3Gbgan66ZIT0Dttoj7ywIDni8ZNsehlIxnNzXE3EhIrjWOP6yAX7DS_kxu-lFkNkYycsCks8krvoi8hJl12WYsO7iD1hLyKZE0YFErZx-RnLsGSA1YQSnMQH-0_bGoHDpMZA',
-    photo: 'https://lh3.googleusercontent.com/aida/ALJJyrBvxIuR8mGFS8hVWM7yQPQlM21GAwDuj2oRR202EZg7ljnvawPv4Mh0NGmiYD043LEvyk-HaD_DFgbpREWGuK_OSiAUPyYvhoK7u1mXuQWhsUVWOPwxTVdBzs5l7OIihTehd6GbIQdJBzHyWzfFLjDwQZQhfWcTziHjZGgszxU6shNpy6ncrUtIzjbXHcvJcsXc66rHvkVgKk00rl4zLkRc3cWvHHyfA2R5T8Sa4rdjba73XZEWh6bPtHDBuyz2pXU',
+    icon: assetPath('/images/scene_05_courtyard_zone_icon.webp'),
+    orb: assetPath('/images/scene_05_courtyard_zone_orb_thumbnail.webp'),
+    photo: assetPath('/images/scene_05_open_courtyard_garden_zone.webp'),
     fallbackKey: 'saigonFacade',
     name: { vi: 'Vườn & Quầy Bar', ko: '정원 & 소주 바', en: 'Courtyard & Bar' },
     summary: {
@@ -724,9 +721,9 @@ export const S5_ZONES: ZoneItem[] = [
   {
     id: 'hall',
     kr: '메인 숯불 홀',
-    icon: 'https://lh3.googleusercontent.com/aida/ALJJyrC0PrOuir2xvmkot6vSrXPvkpfXClc08WmSGy0DWf-O2F2EolcG8bhLJrRaQGI4eB7SkvZVxQEgLtxc4F-B-3b99IdV5FZxcnjRgXgKbFOHtMUbfDAOiPBuTpD8DEvMr3ZygmBf3Se84WQLA4Jvl1ZgDEGLMs6pPudZfa0u7izr1F_cJ2Gkde9OZxayuE1uajQmEgsHAXmznuQ7ztUUXR09CEwYfawvRtgLEtGLEsyv9__KKZFCBjhuxfvHWWyhHS4B5hv9Ot4',
-    orb: 'https://lh3.googleusercontent.com/aida/ALJJyrAAPTublwd4XmvyxdoaQ4b3hNpKdf9femUzK3LlFbUSENrPagjsA6NnoBFpegpU9-XvI9zqN2wcxTiqCkR_ofWJCLJhXDWrxCAwPw06HRCH9eD0LNIc4nchXeTQC26MBQMBieY0GapFgQrB4VGCVdY1UWa6Sm34Rp-S1Ia-by33XYDCalPfa2Yh_Dgz5apOep-AIYteku58YJpphyHrA0xU4fNXoRcLwgqmI6CP7_561HNJ_TthW1e5JWw',
-    photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAPoibWY25sw93B289p5JzNTyt4LuKc5m8UFNsigbX9bK2kdPIdVaw6-iY-QEU1WlQFktRU2ehoYAyU4A0hkmUnzNEjs_hSbcNSDD2kMa3rhPLZ0Vzl5xW1-jR8CIU2lWUOVOmHOaDhzxC8NQ30jJtEA6CRwVwx7VwAsv8CX25TQEWWOyDmju2YdUtE483wGBAGg3BXoV6GbOPTCrEr1k5A4lEkqNKSKxRuA9kXEPAV2nQpcw1NPpFxZMxr',
+    icon: assetPath('/images/scene_05_main_hall_zone_icon.webp'),
+    orb: assetPath('/images/scene_05_main_hall_zone_orb_thumbnail.webp'),
+    photo: assetPath('/images/scene_05_charcoal_main_hall_zone.webp'),
     fallbackKey: 'diningHall',
     name: { vi: 'Sảnh Lửa Than', ko: '메인 숯불 홀', en: 'Main Charcoal Hall' },
     summary: {
@@ -746,9 +743,9 @@ export const S5_ZONES: ZoneItem[] = [
   {
     id: 'hanok',
     kr: '프라이빗 한옥 룸',
-    icon: 'https://lh3.googleusercontent.com/aida/ALJJyrB1kLPj9M4NnUilHWN4BhquvOnVuXyCZLB9ZRRLKN3lU9EU7FU3wuJhNc8FnjSMm4wY9L1Z2FNjDJDFSodeX-FMO47Y5Xp0zDSxnQLMcli4gjnONlfRKJEEQPA5yIxvRbNVI8sd88K5ppatSZr9x3JPwf2rYTbAs1SpUREymtzXcmxBu0KDgC4VoowF9n0OQh5DrjT2_WiGR3a4ACk6AH66iuD9W3CKtiVvfzP99Bt8NsUxq22-0qkg8dQR4MePvAHapm3RiLw8',
-    orb: 'https://lh3.googleusercontent.com/aida/ALJJyrBPqR2AlkS9hfPCB61NUs5zAhzBXKScA_bEqIoYIg64uoAEUIx739JmJoM_ZoJSC-1b8ZFBefqke8mbW7bMp_cJFL7HdRZUHSwQqZG2ot6uBb7uUv0o8Buux-W9MUIGceEvKPfRakZXOxdm5PURyG9YWlXrnJeKoEacXg45B59xr3GCAFKWUra8cmRL-lNa9sC5YgWSt7wOahMoRhIPvtdGeMz4cqGDJhq8V9LH5rlJN1CvvGzNf1f9zVQK',
-    photo: 'https://lh3.googleusercontent.com/aida/ALJJyrD94VS87hPsnQ6AICyaHy9lSJaJ-jAH_otvAtLSt-yU3fP145M7O7sXa-EnxHPT4B7qbhU0QBHjJ7KGSMErj2YBKagazvzgbhBhkfFXbWnU6sfNillUWcx1Wq3LdeqOQ3pab2g-7-X0GWTVX5Q_UlzUP2hqDsk3dridVqt3G0VUi7N3YtQsQcurvfL6eSd0P28pWda5AxgJf3gOX7sew_8_NtscOKWV_liCfiuWCc8wKMN916eUG6irPFD_CA',
+    icon: assetPath('/images/scene_05_hanok_zone_icon.webp'),
+    orb: assetPath('/images/scene_05_hanok_zone_orb_thumbnail.webp'),
+    photo: assetPath('/images/scene_05_hanok_private_room_zone.webp'),
     fallbackKey: 'diningHall',
     name: { vi: 'Phòng Hanok', ko: '프라이빗 한옥 룸', en: 'Private Hanok' },
     summary: {
@@ -769,7 +766,7 @@ export const S5_ZONES: ZoneItem[] = [
 
 export const S6_SLIDES: MarqueeSlide[] = [
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAT1Ke8gqPWNiOQjKB230nz4jUXm9vLJx-FvRlMP0mHcP9KJYUgO0ZCkvTWWKfe8kKwQtQldMS7jZ2S5f2ucvFNJBKV3bHE0xGSt_-rWfRT7uVSEEaM7UpDtSfCuY14sLHQ5_aC3vID6gIeQKC8Xgr9v0fcxsb8g6oSjWegGFwEn9UGjBiYdSXQK8oEsCKMuBkIgS5uA6Boeax1W9vPvQ_l1QJFv9LNRUQvEs3Frpn6Ym2Jbbp23HLcJicAeNQ',
+    src: assetPath('/images/scene_06_hospitality_team_portrait.webp'),
     fallbackKey: 'storyHeritage',
     caption: {
       vi: 'Chuẩn bị bàn tiệc tỉ mỉ với bộ đồ đồng truyền thống',
@@ -778,7 +775,7 @@ export const S6_SLIDES: MarqueeSlide[] = [
     },
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAPoibWY25sw93B289p5JzNTyt4LuKc5m8UFNsigbX9bK2kdPIdVaw6-iY-QEU1WlQFktRU2ehoYAyU4A0hkmUnzNEjs_hSbcNSDD2kMa3rhPLZ0Vzl5xW1-jR8CIU2lWUOVOmHOaDhzxC8NQ30jJtEA6CRwVwx7VwAsv8CX25TQEWWOyDmju2YdUtE483wGBAGg3BXoV6GbOPTCrEr1k5A4lEkqNKSKxRuA9kXEPAV2nQpcw1NPpFxZMxr',
+    src: assetPath('/images/scene_05_charcoal_main_hall_zone.webp'),
     fallbackKey: 'diningHall',
     caption: {
       vi: 'Trần gỗ trầm ấm áp dưới ánh đèn Hanji dịu nhẹ',
@@ -787,7 +784,7 @@ export const S6_SLIDES: MarqueeSlide[] = [
     },
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrADy2I0tqRAhR2tGrM25raGS3hV7TjLrel86Pw_yPKv_Kaq8k_DpvOYPEHrOmg5pcmO29PJfBrydhhyB-vS_QzkNhLCWFm5QiFW8lTgMouXBjRamfpbRwULhMjIFwuSwT3CzaoTf7CWesgfvPqteaeRRskWoePuTR_M2cNQ4XjLDnckEvEn5-dJdITCx1nsqm9hYxeOdYpoLaWeHIqB6pwmaXsN7GiWhNTTkOcz7ahSTEsY3ZzPn18y_U3VMj8',
+    src: assetPath('/images/menu_hanwoo_galbi.webp'),
     fallbackKey: 'hanwooGalbi',
     caption: {
       vi: 'Sườn bò Hanwoo nướng than hoa thơm lừng tại bàn',
@@ -796,7 +793,7 @@ export const S6_SLIDES: MarqueeSlide[] = [
     },
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAnlNyafR8Yj7p1GlcF24oGTVX4UZZTq0vIV-BoQTHATlf8WA7ZDmmjPVIz1gbShuqn_i_bhvrR2ne8ojjT5988H4aEpY1lGRkXnASxmQJyAzT2B7MXIXmD2Em77jhrYdcgz2OtzBLe3R7RxnrrDmio9ilF573nOspOV9-tjTAwMNhZTnigePZdOwg1VUFpMwWl-vY9gZRcme6xlZ_AHunNcnbtm8arjfepdl9TmzPhFa7KtP-mun47-tmhxkKK',
+    src: assetPath('/images/scene_06_dining_guests_atmosphere.webp'),
     fallbackKey: 'heroBbq',
     caption: {
       vi: 'Niềm vui sum vầy & lời khen bên bếp than hồng',
@@ -805,7 +802,7 @@ export const S6_SLIDES: MarqueeSlide[] = [
     },
   },
   {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrD94VS87hPsnQ6AICyaHy9lSJaJ-jAH_otvAtLSt-yU3fP145M7O7sXa-EnxHPT4B7qbhU0QBHjJ7KGSMErj2YBKagazvzgbhBhkfFXbWnU6sfNillUWcx1Wq3LdeqOQ3pab2g-7-X0GWTVX5Q_UlzUP2hqDsk3dridVqt3G0VUi7N3YtQsQcurvfL6eSd0P28pWda5AxgJf3gOX7sew_8_NtscOKWV_liCfiuWCc8wKMN916eUG6irPFD_CA',
+    src: assetPath('/images/scene_05_hanok_private_room_zone.webp'),
     fallbackKey: 'saigonFacade',
     caption: {
       vi: 'Vách gỗ Shoji tách biệt cho những buổi gặp gỡ trang trọng',

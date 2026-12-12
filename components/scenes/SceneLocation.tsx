@@ -13,6 +13,7 @@ import {
 } from '@/lib/seoulTableData';
 
 interface SceneLocationProps {
+  isActive: boolean;
   sceneStateClass: string;
   lang: Lang;
   onGoToScene: (idx: number) => void;
@@ -20,6 +21,7 @@ interface SceneLocationProps {
 }
 
 export default function SceneLocation({
+  isActive,
   sceneStateClass,
   lang,
   onGoToScene,
@@ -113,6 +115,7 @@ export default function SceneLocation({
               src={SCENE06_FACADE_IMG}
               fallbackKey="saigonFacade"
               alt="Mặt tiền nhà hàng SEOUL TABLE tại Khu đô thị Sala, TP. Hồ Chí Minh"
+              priority={isActive}
               className="w-full h-full object-cover"
             />
           </div>
@@ -131,6 +134,7 @@ export default function SceneLocation({
                     src={slide.src}
                     fallbackKey={slide.fallbackKey}
                     alt={slide.caption[lang]}
+                    priority={isActive}
                     className="w-full h-full object-cover"
                   />
                 </figure>
@@ -205,6 +209,7 @@ export default function SceneLocation({
                 src={SCENE06_MAP_IMG}
                 fallbackKey="saigonFacade"
                 alt="Bản đồ minh họa 2D chỉ đường đến SEOUL TABLE tại 135 Nguyễn Cơ Thạch, KĐT Sala, TP. HCM"
+                priority={isActive}
                 className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
               />
               <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_28px_rgba(23,19,16,0.85)]" />
@@ -235,6 +240,7 @@ export default function SceneLocation({
                 src={SCENE06_ACTION_ICONS.book}
                 fallbackKey="hanwooGalbi"
                 alt={t['s6.btnBook']}
+                priority={isActive}
                 className="action-icon-img relative w-full h-full object-contain rounded-full"
               />
             </div>
@@ -270,6 +276,7 @@ export default function SceneLocation({
                 src={SCENE06_ACTION_ICONS.contact}
                 fallbackKey="storyHeritage"
                 alt={t['s6.btnContact']}
+                priority={isActive}
                 className="action-icon-img relative w-full h-full object-contain rounded-full"
               />
             </div>
@@ -307,6 +314,7 @@ export default function SceneLocation({
                 src={SCENE06_ACTION_ICONS.directions}
                 fallbackKey="saigonFacade"
                 alt={t['s6.btnDir']}
+                priority={isActive}
                 className="action-icon-img relative w-full h-full object-contain rounded-full"
               />
             </div>

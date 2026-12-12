@@ -290,6 +290,7 @@ export default function SceneFirstImpression({
             src={SCENE01_BG_IMG}
             fallbackKey="heroBbq"
             alt="Marinated Korean BBQ beef grilling over glowing charcoal embers"
+            priority
             className="scene-bg-media w-full h-full object-cover object-center opacity-45"
             onReady={() => setBgReady(true)}
           />
@@ -380,6 +381,7 @@ export default function SceneFirstImpression({
                           fallbackKey={slide.fallbackKey}
                           alt={slide.title[lang]}
                           smoothLoad
+                          priority
                           onReady={() => handleSlideReady(idx)}
                           className="w-full h-full object-contain rounded-sm"
                         />

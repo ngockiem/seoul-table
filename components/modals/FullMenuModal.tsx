@@ -196,6 +196,7 @@ export default function FullMenuModal({
                               src={d.img}
                               fallbackKey={d.fallbackKey}
                               alt={d.title}
+                              priority={open && isFront}
                               className="w-14 h-14 sm:w-16 sm:h-16 rounded-sm object-cover border border-champagne-gold/35 shrink-0"
                             />
                             <div className="min-w-0">

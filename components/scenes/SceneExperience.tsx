@@ -179,6 +179,7 @@ export default function SceneExperience({
                       src={z.orb}
                       fallbackKey={z.fallbackKey}
                       alt={z.name[lang]}
+                      priority={isActive}
                       className="w-full h-full object-cover scale-[1.15]"
                     />
                   </div>
@@ -214,6 +215,7 @@ export default function SceneExperience({
                 src={activeZone.photo}
                 fallbackKey={activeZone.fallbackKey}
                 alt={activeZone.name[lang]}
+                priority={isActive}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/35 via-transparent to-transparent pointer-events-none" />
@@ -307,6 +309,7 @@ export default function SceneExperience({
                     src={z.icon}
                     fallbackKey={z.fallbackKey}
                     alt={z.name[lang]}
+                    priority={isActive}
                     className="zone-icon-img relative w-full h-full object-contain rounded-full"
                   />
                 </div>

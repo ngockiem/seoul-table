@@ -98,6 +98,7 @@ export default function SceneSignatures({
             src={bg.src}
             fallbackKey={bg.fallbackKey}
             alt={bg.alt}
+            priority={isActive}
             className={`bg-layer ${
               i === activeIdx ? 'is-active' : ''
             } absolute inset-0 w-full h-full object-cover object-center`}

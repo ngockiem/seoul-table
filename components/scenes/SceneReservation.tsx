@@ -17,6 +17,7 @@ import {
 } from '@/lib/seoulTableData';
 
 interface SceneReservationProps {
+  isActive: boolean;
   sceneStateClass: string;
   lang: Lang;
   onGoToScene: (idx: number) => void;
@@ -24,6 +25,7 @@ interface SceneReservationProps {
 }
 
 export default function SceneReservation({
+  isActive,
   sceneStateClass,
   lang,
   onGoToScene,
@@ -77,6 +79,7 @@ export default function SceneReservation({
           src={SCENE07_BG_IMG}
           fallbackKey="diningHall"
           alt="Seoul Table communal Korean feast setting"
+          priority={isActive}
           className="w-full h-full object-cover object-center opacity-15"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-deep-charcoal via-deep-charcoal/85 to-deep-charcoal" />

@@ -331,6 +331,7 @@ export default function SceneMenu({
                     src={dish.img}
                     fallbackKey={dish.fallbackKey}
                     alt={dish.title}
+                    priority={isActive}
                     className="w-full h-full object-cover rounded-full"
                   />
                 </div>
@@ -379,6 +380,7 @@ export default function SceneMenu({
                   src={activeDish.img}
                   fallbackKey={activeDish.fallbackKey}
                   alt={activeDish.title}
+                  priority={isActive}
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
