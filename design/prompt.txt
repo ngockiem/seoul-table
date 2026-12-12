@@ -1,0 +1,1 @@
+chuyển thiết kế này sang dự án NextJS + TypeScript + TailwindCSS You can hotlink images from the html

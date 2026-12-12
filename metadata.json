@@ -1,0 +1,6 @@
+{
+  "name": "SEOUL TABLE — Korean Dining, Saigon",
+  "description": "Trải nghiệm nghệ thuật ẩm thực Hàn Quốc chuẩn vị giữa lòng Sài Gòn — Authentic Korean Dining in Sala, Ho Chi Minh City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
