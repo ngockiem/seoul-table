@@ -66,6 +66,7 @@ export default function SceneStory({ isActive, sceneStateClass, lang }: SceneSto
   const t = TRANSLATIONS[lang];
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const animatedImgRef = useRef<HTMLImageElement | null>(null);
+  const storyPreloadRef = useRef<HTMLImageElement | null>(null);
   const [mediaReady, setMediaReady] = useState(false);
   const [mediaFailed, setMediaFailed] = useState(false);
   const prefersReducedMotion = useSyncExternalStore(
@@ -86,6 +87,18 @@ export default function SceneStory({ isActive, sceneStateClass, lang }: SceneSto
       video.pause();
     }
   }, [isActive, isAnimatedWebp, mediaFailed, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!isAnimatedWebp || prefersReducedMotion || typeof window === 'undefined') return;
+    const timer = setTimeout(() => {
+      const preload = new window.Image();
+      preload.decoding = 'async';
+      preload.referrerPolicy = 'no-referrer';
+      preload.src = SCENE02_VIDEO_SRC;
+      storyPreloadRef.current = preload;
+    }, 1100);
+    return () => clearTimeout(timer);
+  }, [isAnimatedWebp, prefersReducedMotion]);
 
   useEffect(() => {
     if (!isAnimatedWebp || !isActive || prefersReducedMotion || mediaFailed) return;

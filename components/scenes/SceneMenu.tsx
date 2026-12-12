@@ -12,6 +12,65 @@ interface SceneMenuProps {
   onOpenFullMenu: (categoryIdx: number) => void;
 }
 
+type OrbitPhase = 'idle' | 'collapsing' | 'collapsed' | 'blooming';
+
+// Persistent in-memory image cache so switching menu categories renders pre-decoded dishes with zero blank flashes
+const MENU_IMG_PROMISE_CACHE = new Map<string, Promise<void>>();
+const MENU_IMG_PINNED_REFS = new Set<HTMLImageElement>();
+
+function preloadDishImage(src: string): Promise<void> {
+  if (typeof window === 'undefined' || !src) return Promise.resolve();
+  const existing = MENU_IMG_PROMISE_CACHE.get(src);
+  if (existing) return existing;
+
+  const promise = new Promise<void>((resolve) => {
+    const img = new window.Image();
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    MENU_IMG_PINNED_REFS.add(img);
+
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => undefined).finally(finish);
+      } else {
+        finish();
+      }
+    };
+    img.onerror = finish;
+    img.src = src;
+
+    if (img.complete && img.naturalWidth > 0) {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => undefined).finally(finish);
+      } else {
+        finish();
+      }
+    }
+  });
+
+  MENU_IMG_PROMISE_CACHE.set(src, promise);
+  return promise;
+}
+
+function preloadCategoryImages(catIdx: number): Promise<void> {
+  const category = MENU_CATEGORIES[catIdx];
+  if (!category) return Promise.resolve();
+  return Promise.all(category.dishes.map((dish) => preloadDishImage(dish.img))).then(() => undefined);
+}
+
+function preloadAllMenuImages(): void {
+  MENU_CATEGORIES.forEach((_, idx) => {
+    void preloadCategoryImages(idx);
+  });
+}
+
 function getPolarOrbitStyle(p: number) {
   const absP = Math.abs(p);
   const signP = p < 0 ? -1 : 1;
@@ -59,20 +118,69 @@ export default function SceneMenu({
   const [activeCatIndex, setActiveCatIndex] = useState(0);
   const [activeDishIndex, setActiveDishIndex] = useState(0);
   const [orbitPos, setOrbitPos] = useState(0);
-  const [isBlooming, setIsBlooming] = useState(false);
-  const [isCollapsing, setIsCollapsing] = useState(false);
-  const [dishAnimPhase, setDishAnimPhase] = useState<'idle' | 'exiting' | 'hidden' | 'no-trans'>('idle');
+  const [orbitPhase, setOrbitPhase] = useState<OrbitPhase>('collapsed');
+  const [dishAnimPhase, setDishAnimPhase] = useState<'idle' | 'exiting' | 'hidden' | 'no-trans'>('hidden');
 
+  const orbitStageRef = useRef<HTMLDivElement | null>(null);
   const orbitPosRef = useRef(0);
   const targetOrbitRef = useRef(0);
+  const orbitPhaseRef = useRef<OrbitPhase>('collapsed');
   const animIdRef = useRef<number | null>(null);
   const catTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bloomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exitResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raf1Ref = useRef<number | null>(null);
+  const raf2Ref = useRef<number | null>(null);
+  const catSwitchSeqRef = useRef(0);
+
+  useEffect(() => {
+    orbitPhaseRef.current = orbitPhase;
+  }, [orbitPhase]);
 
   const t = TRANSLATIONS[lang];
   const activeCategory = MENU_CATEGORIES[activeCatIndex];
   const dishes = activeCategory.dishes;
   const activeDish = dishes[activeDishIndex];
+
+  const clearScheduledTransitions = useCallback(() => {
+    if (catTimerRef.current) {
+      clearTimeout(catTimerRef.current);
+      catTimerRef.current = null;
+    }
+    if (bloomTimerRef.current) {
+      clearTimeout(bloomTimerRef.current);
+      bloomTimerRef.current = null;
+    }
+    if (exitResetTimerRef.current) {
+      clearTimeout(exitResetTimerRef.current);
+      exitResetTimerRef.current = null;
+    }
+    if (raf1Ref.current) {
+      cancelAnimationFrame(raf1Ref.current);
+      raf1Ref.current = null;
+    }
+    if (raf2Ref.current) {
+      cancelAnimationFrame(raf2Ref.current);
+      raf2Ref.current = null;
+    }
+  }, []);
+
+  // Background idle pre-warming of all 20 menu dish images across categories
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const idleTimer = setTimeout(() => {
+      preloadAllMenuImages();
+    }, 900);
+    return () => clearTimeout(idleTimer);
+  }, []);
+
+  // Immediate preloading whenever Scene 04 becomes active
+  useEffect(() => {
+    if (isActive) {
+      preloadAllMenuImages();
+    }
+  }, [isActive]);
 
   const animateOrbitTo = useCallback((nextTargetPos: number) => {
     targetOrbitRef.current = nextTargetPos;
@@ -87,7 +195,7 @@ export default function SceneMenu({
       return;
     }
 
-    setIsBlooming(false);
+    setOrbitPhase('idle');
     const startPos = orbitPosRef.current;
     const distance = nextTargetPos - startPos;
     const duration = 720;
@@ -114,35 +222,75 @@ export default function SceneMenu({
     animIdRef.current = requestAnimationFrame(step);
   }, []);
 
-  // Re-bloom when entering Scene 04
+  // Re-bloom out from the semicircle center when entering Scene 04, and tuck cleanly when leaving
   useEffect(() => {
-    if (!isActive) return;
-    if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
-    let bloomTimer: ReturnType<typeof setTimeout> | null = null;
-    const raf1 = requestAnimationFrame(() => {
+    if (!isActive) {
+      if (exitResetTimerRef.current) clearTimeout(exitResetTimerRef.current);
+      exitResetTimerRef.current = setTimeout(() => {
+        setOrbitPhase('collapsed');
+        setDishAnimPhase('hidden');
+      }, 650);
+      return () => {
+        if (exitResetTimerRef.current) {
+          clearTimeout(exitResetTimerRef.current);
+          exitResetTimerRef.current = null;
+        }
+      };
+    }
+
+    if (exitResetTimerRef.current) {
+      clearTimeout(exitResetTimerRef.current);
+      exitResetTimerRef.current = null;
+    }
+    if (animIdRef.current) {
+      cancelAnimationFrame(animIdRef.current);
+      animIdRef.current = null;
+    }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    raf1Ref.current = requestAnimationFrame(() => {
       orbitPosRef.current = activeDishIndex;
       targetOrbitRef.current = activeDishIndex;
       setOrbitPos(activeDishIndex);
-      setIsBlooming(true);
-      setDishAnimPhase('hidden');
-      requestAnimationFrame(() => {
+
+      if (prefersReduced) {
+        setOrbitPhase('idle');
         setDishAnimPhase('idle');
+        return;
+      }
+
+      if (orbitPhaseRef.current !== 'collapsed') {
+        setOrbitPhase('collapsed');
+        setDishAnimPhase('hidden');
+      }
+
+      raf2Ref.current = requestAnimationFrame(() => {
+        void orbitStageRef.current?.offsetHeight;
+        setOrbitPhase('blooming');
+        setDishAnimPhase('idle');
+        bloomTimerRef.current = setTimeout(() => {
+          setOrbitPhase('idle');
+        }, 820);
       });
-      bloomTimer = setTimeout(() => setIsBlooming(false), 750);
     });
+
     return () => {
-      cancelAnimationFrame(raf1);
-      if (bloomTimer) clearTimeout(bloomTimer);
+      if (raf1Ref.current) cancelAnimationFrame(raf1Ref.current);
+      if (raf2Ref.current) cancelAnimationFrame(raf2Ref.current);
+      if (bloomTimerRef.current) clearTimeout(bloomTimerRef.current);
     };
   }, [isActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     return () => {
       if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
-      if (catTimerRef.current) clearTimeout(catTimerRef.current);
       if (dishTimerRef.current) clearTimeout(dishTimerRef.current);
+      clearScheduledTransitions();
     };
-  }, []);
+  }, [clearScheduledTransitions]);
 
   const triggerDishSwap = (nextDishIdx: number) => {
     if (dishTimerRef.current) clearTimeout(dishTimerRef.current);
@@ -160,29 +308,77 @@ export default function SceneMenu({
 
   const handleSelectCategory = (catIdx: number) => {
     if (catIdx === activeCatIndex) return;
-    if (catTimerRef.current) clearTimeout(catTimerRef.current);
-    if (dishTimerRef.current) clearTimeout(dishTimerRef.current);
-    if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
+    const switchSeq = ++catSwitchSeqRef.current;
 
+    clearScheduledTransitions();
+    if (dishTimerRef.current) {
+      clearTimeout(dishTimerRef.current);
+      dishTimerRef.current = null;
+    }
+    if (animIdRef.current) {
+      cancelAnimationFrame(animIdRef.current);
+      animIdRef.current = null;
+    }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      void preloadCategoryImages(catIdx).then(() => {
+        if (switchSeq !== catSwitchSeqRef.current) return;
+        setActiveCatIndex(catIdx);
+        setActiveDishIndex(0);
+        orbitPosRef.current = 0;
+        targetOrbitRef.current = 0;
+        setOrbitPos(0);
+        setOrbitPhase('idle');
+        setDishAnimPhase('idle');
+      });
+      return;
+    }
+
+    // 1. Collapse current orbit dishes & concentric SVG tracks toward semicircle center
     setDishAnimPhase('exiting');
-    setIsCollapsing(true);
+    setOrbitPhase('collapsing');
 
-    catTimerRef.current = setTimeout(() => {
+    // Wait both for the 390ms inward collapse AND for target category dish images to be decoded (capped at 450ms)
+    const collapseDone = new Promise<void>((resolve) => {
+      catTimerRef.current = setTimeout(resolve, 390);
+    });
+    const imagesReady = Promise.race([
+      preloadCategoryImages(catIdx),
+      new Promise<void>((resolve) => setTimeout(resolve, 450)),
+    ]);
+
+    void Promise.all([collapseDone, imagesReady]).then(() => {
+      if (switchSeq !== catSwitchSeqRef.current) return;
+
+      // 2. Mount new category dishes already collapsed at the center (zero transition)
       setActiveCatIndex(catIdx);
       setActiveDishIndex(0);
       orbitPosRef.current = 0;
       targetOrbitRef.current = 0;
       setOrbitPos(0);
-      setIsCollapsing(false);
-      setIsBlooming(true);
+      setOrbitPhase('collapsed');
       setDishAnimPhase('hidden');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+
+      // 3. After browser commits collapsed DOM frame, flush layout and bloom outward smoothly
+      raf1Ref.current = requestAnimationFrame(() => {
+        if (switchSeq !== catSwitchSeqRef.current) return;
+        raf2Ref.current = requestAnimationFrame(() => {
+          if (switchSeq !== catSwitchSeqRef.current) return;
+          void orbitStageRef.current?.offsetHeight;
+          setOrbitPhase('blooming');
           setDishAnimPhase('idle');
+
+          bloomTimerRef.current = setTimeout(() => {
+            if (switchSeq !== catSwitchSeqRef.current) return;
+            setOrbitPhase('idle');
+          }, 820);
         });
       });
-      setTimeout(() => setIsBlooming(false), 740);
-    }, 400);
+    });
   };
 
   const handleOrbitCardClick = (idx: number) => {
@@ -213,12 +409,18 @@ export default function SceneMenu({
           ? 'dish-no-transition'
           : '';
 
+  const isCollapsedToCenter = orbitPhase === 'collapsing' || orbitPhase === 'collapsed';
+  const sectionOrbitClass =
+    orbitPhase === 'collapsing'
+      ? 'is-collapsing'
+      : orbitPhase === 'collapsed'
+        ? 'is-orbit-collapsed'
+        : '';
+
   return (
     <section
       id="scene-3"
-      className={`scene-panel ${sceneStateClass} ${
-        isCollapsing ? 'is-collapsing' : ''
-      } bg-deep-charcoal flex flex-col justify-center gap-4 md:gap-0 pt-24 pb-4 md:pb-gutter-xl overflow-hidden`}
+      className={`scene-panel ${sceneStateClass} ${sectionOrbitClass} bg-deep-charcoal flex flex-col justify-center gap-4 md:gap-0 pt-24 pb-4 md:pb-gutter-xl overflow-hidden`}
       aria-label="Our Signature Menu"
     >
       {/* DESKTOP LEFT SEMICIRCLE ORBITAL RING & CATEGORY HUB */}
@@ -279,6 +481,8 @@ export default function SceneMenu({
               <button
                 key={cat.id}
                 type="button"
+                onMouseEnter={() => void preloadCategoryImages(idx)}
+                onFocus={() => void preloadCategoryImages(idx)}
                 onClick={() => handleSelectCategory(idx)}
                 style={{
                   left: `${slot.x}px`,
@@ -297,8 +501,9 @@ export default function SceneMenu({
         {/* 5 Dishes Rotating Along the Outer Semicircle Arc */}
         <div
           id="orbit-stage"
+          ref={orbitStageRef}
           className={`pointer-events-auto relative w-full h-full ${
-            isBlooming ? 'is-orbit-blooming' : ''
+            orbitPhase === 'blooming' ? 'is-orbit-blooming' : ''
           }`}
         >
           {dishes.map((dish, idx) => {
@@ -307,6 +512,7 @@ export default function SceneMenu({
             if (p >= total / 2) p -= total;
             const { x, y, scale, opacity, z } = getPolarOrbitStyle(p);
             const selected = Math.abs(p) < 0.5;
+            const orbitOrder = Math.min(2, Math.round(Math.abs(p)));
 
             return (
               <button
@@ -314,25 +520,29 @@ export default function SceneMenu({
                 type="button"
                 onClick={() => handleOrbitCardClick(idx)}
                 aria-label={`${dish.title} - ${dish.kr}`}
-                style={{
-                  transform: isCollapsing
-                    ? 'translate(-50%, -50%) scale(0.18)'
-                    : `translate(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(
-                        2
-                      )}px)) scale(${scale.toFixed(3)})`,
-                  opacity: isCollapsing ? 0 : opacity,
-                  zIndex: z,
-                  pointerEvents: opacity > 0.08 && !isCollapsing ? 'auto' : 'none',
-                }}
+                style={
+                  {
+                    '--orbit-order': orbitOrder,
+                    transform: isCollapsedToCenter
+                      ? 'translate(-50%, -50%) scale(0.14)'
+                      : `translate(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(
+                          2
+                        )}px)) scale(${scale.toFixed(3)})`,
+                    opacity: isCollapsedToCenter ? 0 : opacity,
+                    zIndex: z,
+                    pointerEvents:
+                      opacity > 0.08 && !isCollapsedToCenter ? 'auto' : 'none',
+                  } as React.CSSProperties
+                }
                 className={`orbit-card ${selected ? 'is-selected' : ''} group focus:outline-none cursor-pointer`}
               >
-                <div className="orbit-ring relative w-44 h-44 rounded-full p-1.5 bg-deep-charcoal overflow-hidden">
+                <div className="orbit-ring relative w-44 h-44 rounded-full p-1.5 bg-warm-black overflow-hidden">
                   <ResilientImage
                     src={dish.img}
                     fallbackKey={dish.fallbackKey}
                     alt={dish.title}
-                    priority={isActive}
-                    className="w-full h-full object-cover rounded-full"
+                    priority={true}
+                    className="w-full h-full object-cover rounded-full bg-surface-container"
                   />
                 </div>
               </button>
@@ -364,6 +574,8 @@ export default function SceneMenu({
                   <button
                     key={cat.id}
                     type="button"
+                    onMouseEnter={() => void preloadCategoryImages(idx)}
+                    onFocus={() => void preloadCategoryImages(idx)}
                     onClick={() => handleSelectCategory(idx)}
                     className={`px-2 py-1 rounded-sm border font-label text-[10px] sm:text-label-sm uppercase tracking-normal sm:tracking-widest whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       idx === activeCatIndex
@@ -375,13 +587,13 @@ export default function SceneMenu({
                   </button>
                 ))}
               </div>
-              <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full border border-champagne-gold/70 p-1.5 sm:p-2 overflow-hidden">
+              <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full border border-champagne-gold/70 bg-warm-black p-1.5 sm:p-2 overflow-hidden">
                 <ResilientImage
                   src={activeDish.img}
                   fallbackKey={activeDish.fallbackKey}
                   alt={activeDish.title}
-                  priority={isActive}
-                  className="w-full h-full object-cover rounded-full"
+                  priority={true}
+                  className="w-full h-full object-cover rounded-full bg-surface-container"
                 />
               </div>
             </div>

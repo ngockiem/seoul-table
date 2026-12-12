@@ -170,6 +170,9 @@ export default function SceneFirstImpression({
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [phase, setPhase] = useState<'idle' | 'fading' | 'entering'>('idle');
   const [bgReady, setBgReady] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [cycleSeed, setCycleSeed] = useState(0);
+  const storyStageRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const safetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autoRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -208,12 +211,14 @@ export default function SceneFirstImpression({
       }
       activeIndexRef.current = normalized;
       setActiveSlideIndex(normalized);
+      setCycleSeed((n) => n + 1);
       setPhase('entering');
       requestAnimationFrame(() => {
+        if (token !== transitionTokenRef.current) return;
         requestAnimationFrame(() => {
-          if (token === transitionTokenRef.current) {
-            setPhase('idle');
-          }
+          if (token !== transitionTokenRef.current) return;
+          void storyStageRef.current?.offsetHeight;
+          setPhase('idle');
         });
       });
     };
@@ -229,7 +234,7 @@ export default function SceneFirstImpression({
         waitersRef.current[normalized].push(commitSlide);
         safetyTimerRef.current = setTimeout(commitSlide, 1200);
       }
-    }, 200);
+    }, 460);
   }, []);
 
   const startAutoRotate = useCallback(() => {
@@ -242,11 +247,11 @@ export default function SceneFirstImpression({
     }
     autoRef.current = setInterval(() => {
       triggerSlideTransition(activeIndexRef.current + 1);
-    }, 2600);
+    }, 6800);
   }, [triggerSlideTransition]);
 
   useEffect(() => {
-    if (isActive) {
+    if (isActive && !isPaused) {
       startAutoRotate();
     } else if (autoRef.current) {
       clearInterval(autoRef.current);
@@ -255,7 +260,7 @@ export default function SceneFirstImpression({
     return () => {
       if (autoRef.current) clearInterval(autoRef.current);
     };
-  }, [isActive, startAutoRotate]);
+  }, [isActive, isPaused, startAutoRotate]);
 
   useEffect(() => {
     return () => {
@@ -267,7 +272,7 @@ export default function SceneFirstImpression({
 
   const handleSelectSlide = (idx: number) => {
     triggerSlideTransition(idx);
-    if (isActive) startAutoRotate();
+    if (isActive && !isPaused) startAutoRotate();
   };
 
   const currentSlide = STORY_SLIDES[activeSlideIndex];
@@ -361,13 +366,27 @@ export default function SceneFirstImpression({
           </p>
 
           {/* Middle: Borderless Hand-Drawn 2D Slide + Overlapping Text Below + 3 Centered SVG Icon Tabs */}
-          <div className="reveal-item reveal-from-right reveal-d3 w-full pt-gutter-xs flex flex-col items-start gap-gutter-sm md:gap-gutter-md">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => {
+              setIsPaused(false);
+              setCycleSeed((n) => n + 1);
+            }}
+            className={`reveal-item reveal-from-right reveal-d3 w-full pt-gutter-xs flex flex-col items-start gap-gutter-sm md:gap-gutter-md ${
+              isPaused ? 'story-is-paused' : ''
+            }`}
+          >
             <div
               id="story-slide-stage"
+              ref={storyStageRef}
               className={`story-slide-stage ${stageClass} w-full max-w-xl flex flex-col items-start`}
             >
               <div className="relative w-full flex items-center justify-start">
                 <div className="relative w-52 sm:w-[400px] aspect-[4/3] rounded-sm">
+                  <div
+                    aria-hidden="true"
+                    className="slide-art-aura pointer-events-none absolute -inset-4 sm:-inset-6 rounded-full"
+                  />
                   {STORY_SLIDES.map((slide, idx) => {
                     const isCurrent = idx === activeSlideIndex;
                     return (
@@ -376,22 +395,28 @@ export default function SceneFirstImpression({
                         aria-hidden={!isCurrent}
                         className={`slide-art-layer ${isCurrent ? 'is-current' : ''}`}
                       >
-                        <ResilientImage
-                          src={slide.img}
-                          fallbackKey={slide.fallbackKey}
-                          alt={slide.title[lang]}
-                          smoothLoad
-                          priority
-                          onReady={() => handleSlideReady(idx)}
-                          className="w-full h-full object-contain rounded-sm"
-                        />
+                        <div className="slide-art-float w-full h-full">
+                          <ResilientImage
+                            src={slide.img}
+                            fallbackKey={slide.fallbackKey}
+                            alt={slide.title[lang]}
+                            smoothLoad
+                            priority
+                            onReady={() => handleSlideReady(idx)}
+                            className="w-full h-full object-contain rounded-sm"
+                          />
+                        </div>
                       </div>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="relative z-10 -mt-6 sm:-mt-12 w-full flex flex-col items-start justify-start gap-gutter-xs h-[76px] sm:h-[104px]">
+              <div className="relative z-10 -mt-6 sm:-mt-12 w-full flex flex-col items-start justify-start gap-gutter-xs min-h-[84px] sm:min-h-[114px]">
+                <span
+                  aria-hidden="true"
+                  className="slide-el slide-el-line h-px w-12 sm:w-16 bg-gradient-to-r from-champagne-gold/90 via-champagne-gold/45 to-transparent mb-0.5"
+                />
                 <h2 className="slide-el slide-el-title font-headline text-body-lg sm:text-headline-md text-champagne-gold leading-snug">
                   {currentSlide.title[lang]}
                 </h2>
@@ -416,14 +441,14 @@ export default function SceneFirstImpression({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => handleSelectSlide(idx)}
-                    className={`tab-btn shrink-0 group flex flex-col items-center text-center gap-gutter-xs py-gutter-xs transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-champagne-gold rounded-sm ${
+                    className={`tab-btn shrink-0 group flex flex-col items-center text-center gap-gutter-xs py-gutter-xs transition-colors duration-500 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-champagne-gold rounded-sm ${
                       selected
                         ? 'text-champagne-gold'
                         : 'text-on-surface-muted hover:text-champagne-gold'
                     }`}
                   >
                     <span
-                      className={`font-headline text-label-sm sm:text-body-md leading-snug whitespace-nowrap transition-colors ${
+                      className={`font-headline text-label-sm sm:text-body-md leading-snug whitespace-nowrap transition-colors duration-500 ${
                         selected ? 'font-medium' : ''
                       }`}
                     >
@@ -431,6 +456,19 @@ export default function SceneFirstImpression({
                     </span>
                     <div className="tab-icon-wrap">
                       <StoryTabIcon id={s.id} />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className={`tab-progress-track transition-opacity duration-500 ${
+                        selected && isActive ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      {selected && isActive && (
+                        <span
+                          key={`${activeSlideIndex}-${cycleSeed}`}
+                          className="tab-progress-fill"
+                        />
+                      )}
                     </div>
                   </button>
                 );
