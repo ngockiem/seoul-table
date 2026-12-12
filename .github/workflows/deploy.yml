@@ -25,17 +25,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Resolve repository basePath
         id: basepath
         run: |
           REPO_NAME="${{ github.event.repository.name }}"
           OWNER_PAGES="${{ github.repository_owner }}.github.io"
-          if [ "$REPO_NAME" = "$OWNER_PAGES" ]; then
+          if [ -f "public/CNAME" ] || [ -f "CNAME" ] || [ "$REPO_NAME" = "$OWNER_PAGES" ]; then
             echo "value=" >> "$GITHUB_OUTPUT"
           else
             echo "value=/$REPO_NAME" >> "$GITHUB_OUTPUT"
