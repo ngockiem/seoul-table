@@ -14,7 +14,7 @@ export default function SceneProgress({
   return (
     <aside
       aria-label="Scene Progress"
-      className="fixed right-gutter-md md:right-gutter-xl top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-gutter-md"
+      className="absolute right-gutter-md md:right-gutter-xl top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-gutter-md"
     >
       <span
         id="scene-counter"

@@ -34,7 +34,7 @@ export default function SiteHeader({
   return (
     <header
       id="site-header"
-      className={`fixed top-0 left-0 right-0 z-40 px-gutter-lg md:px-page-margin py-gutter-lg transition-colors duration-state-change ${
+      className={`absolute top-0 left-0 right-0 z-40 px-gutter-lg md:px-page-margin py-gutter-lg transition-colors duration-state-change ${
         isIvoryScene ? 'bg-deep-charcoal/90 backdrop-blur-sm' : ''
       }`}
     >

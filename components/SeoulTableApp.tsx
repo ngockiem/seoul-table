@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import DemoNotice from '@/components/DemoNotice';
 import SiteHeader from '@/components/SiteHeader';
 import SceneProgress from '@/components/SceneProgress';
 import SceneFirstImpression from '@/components/scenes/SceneFirstImpression';
@@ -170,77 +171,85 @@ export default function SeoulTableApp() {
   };
 
   return (
-    <div className={isSwitchingLang ? 'is-switching-lang' : ''}>
-      <SiteHeader
-        currentScene={currentScene}
-        lang={lang}
-        onGoToScene={goToScene}
-        onSetLang={handleSetLang}
-        onOpenBooking={() => setBookingOpen(true)}
-        onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
-      />
+    <div
+      className={`h-dvh w-full flex flex-col overflow-hidden ${
+        isSwitchingLang ? 'is-switching-lang' : ''
+      }`}
+    >
+      <DemoNotice />
 
-      <SceneProgress
-        currentScene={currentScene}
-        totalScenes={TOTAL_SCENES}
-        onGoToScene={goToScene}
-      />
-
-      <main
-        id="scrollytelling-stage"
-        className="relative w-full min-h-full h-full overflow-hidden bg-deep-charcoal"
-      >
-        <SceneFirstImpression
-          isActive={currentScene === 0}
-          sceneStateClass={getSceneStateClass(0)}
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden">
+        <SiteHeader
+          currentScene={currentScene}
           lang={lang}
+          onGoToScene={goToScene}
+          onSetLang={handleSetLang}
+          onOpenBooking={() => setBookingOpen(true)}
+          onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
+        />
+
+        <SceneProgress
+          currentScene={currentScene}
+          totalScenes={TOTAL_SCENES}
           onGoToScene={goToScene}
         />
 
-        <SceneStory
-          isActive={currentScene === 1}
-          sceneStateClass={getSceneStateClass(1)}
-          lang={lang}
-        />
+        <main
+          id="scrollytelling-stage"
+          className="relative w-full h-full overflow-hidden bg-deep-charcoal"
+        >
+          <SceneFirstImpression
+            isActive={currentScene === 0}
+            sceneStateClass={getSceneStateClass(0)}
+            lang={lang}
+            onGoToScene={goToScene}
+          />
 
-        <SceneSignatures
-          isActive={currentScene === 2}
-          sceneStateClass={getSceneStateClass(2)}
-          lang={lang}
-        />
+          <SceneStory
+            isActive={currentScene === 1}
+            sceneStateClass={getSceneStateClass(1)}
+            lang={lang}
+          />
 
-        <SceneMenu
-          isActive={currentScene === 3}
-          sceneStateClass={getSceneStateClass(3)}
-          lang={lang}
-          onOpenFullMenu={(catIdx) => {
-            setFullMenuInitialCat(catIdx);
-            setFullMenuOpen(true);
-          }}
-        />
+          <SceneSignatures
+            isActive={currentScene === 2}
+            sceneStateClass={getSceneStateClass(2)}
+            lang={lang}
+          />
 
-        <SceneExperience
-          isActive={currentScene === 4}
-          sceneStateClass={getSceneStateClass(4)}
-          lang={lang}
-        />
+          <SceneMenu
+            isActive={currentScene === 3}
+            sceneStateClass={getSceneStateClass(3)}
+            lang={lang}
+            onOpenFullMenu={(catIdx) => {
+              setFullMenuInitialCat(catIdx);
+              setFullMenuOpen(true);
+            }}
+          />
 
-        <SceneLocation
-          isActive={currentScene === 5}
-          sceneStateClass={getSceneStateClass(5)}
-          lang={lang}
-          onGoToScene={goToScene}
-          onShowToast={handleShowToast}
-        />
+          <SceneExperience
+            isActive={currentScene === 4}
+            sceneStateClass={getSceneStateClass(4)}
+            lang={lang}
+          />
 
-        <SceneReservation
-          isActive={currentScene === 6}
-          sceneStateClass={getSceneStateClass(6)}
-          lang={lang}
-          onGoToScene={goToScene}
-          onReservationCreated={handleReservationCreated}
-        />
-      </main>
+          <SceneLocation
+            isActive={currentScene === 5}
+            sceneStateClass={getSceneStateClass(5)}
+            lang={lang}
+            onGoToScene={goToScene}
+            onShowToast={handleShowToast}
+          />
+
+          <SceneReservation
+            isActive={currentScene === 6}
+            sceneStateClass={getSceneStateClass(6)}
+            lang={lang}
+            onGoToScene={goToScene}
+            onReservationCreated={handleReservationCreated}
+          />
+        </main>
+      </div>
 
       <BookingModal
         open={bookingOpen}

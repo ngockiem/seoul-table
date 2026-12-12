@@ -427,7 +427,7 @@ export default function SceneMenu({
       <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[720px] h-[940px] pointer-events-none z-30">
         <svg
           id="s4-orbit-tracks"
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-[520px] h-[940px] text-champagne-gold opacity-30"
+          className="absolute left-0 top-0 w-[520px] h-[940px] text-champagne-gold opacity-30"
           viewBox="0 0 520 940"
           fill="none"
           aria-hidden="true"

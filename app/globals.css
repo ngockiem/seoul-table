@@ -99,9 +99,61 @@ body {
   overflow: hidden;
 }
 
+/* Top Demo Notice Banner (NK làm web) */
+.demo-notice {
+  width: 100%;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.demo-notice strong {
+  font-weight: 700;
+}
+.demo-notice-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+  transition: text-decoration-color 200ms ease, opacity 200ms ease;
+}
+.demo-notice-link:hover {
+  text-decoration-color: #ffffff;
+}
+.demo-notice-inner {
+  width: 92%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 9px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  text-align: center;
+}
+.demo-notice-logo {
+  width: 42px;
+  height: auto;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 480px) {
+  .demo-notice-inner {
+    padding: 8px 4px;
+    font-size: 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    text-align: left;
+  }
+  .demo-notice-logo {
+    width: 30px;
+  }
+}
+
 #scrollytelling-stage {
-  position: fixed;
-  inset: 0;
+  position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -213,6 +265,7 @@ body {
 }
 #s4-orbit-tracks {
   transform-origin: 0% 50%;
+  transform: scale(1);
   transition:
     transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
     opacity 540ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -220,7 +273,7 @@ body {
 }
 .is-collapsing #s4-orbit-tracks {
   opacity: 0.06;
-  transform: translateY(-50%) scale(0.16);
+  transform: scale(0.16);
   transition:
     transform 380ms cubic-bezier(0.4, 0, 0.2, 1),
     opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -228,7 +281,7 @@ body {
 .is-orbit-collapsed #s4-orbit-tracks {
   transition: none !important;
   opacity: 0.06;
-  transform: translateY(-50%) scale(0.16);
+  transform: scale(0.16);
 }
 
 .dish-stagger {
